@@ -1,8 +1,10 @@
 
 "use client";
 
+import { useState } from "react";
 import RequestCard from "./RequestCard";
 import JourneyForm from "./JourneyForm";
+import RiderPledge from "./RiderPledge";
 import DriverLiveLocation from "./DriverLiveLocation";
 
 export default function DriverDashboard({
@@ -17,6 +19,7 @@ export default function DriverDashboard({
   actionLoading,
   message,
 }) {
+   const [showPledge, setShowPledge] = useState(false); 
   function updateField(field, value) {
     setJourneyForm((prev) => ({
       ...prev,
@@ -62,12 +65,23 @@ export default function DriverDashboard({
 
       <h3>Publish a Journey</h3>
 
-      <JourneyForm
-        journeyForm={journeyForm}
-        setJourneyForm={setJourneyForm}
-        onPublish={onPublish}
-        loading={loading}
-      />
+      
+        <JourneyForm
+  journeyForm={journeyForm}
+  setJourneyForm={setJourneyForm}
+  onPublish={() => setShowPledge(true)}
+  loading={loading}
+/>
+
+{showPledge && (
+  <RiderPledge
+    onAgree={() => {
+      setShowPledge(false);
+      onPublish();
+    }}
+    onCancel={() => setShowPledge(false)}
+  />
+)}
 
       {message && <p>{message}</p>}
 
